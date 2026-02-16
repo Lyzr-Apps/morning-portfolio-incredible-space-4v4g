@@ -17,7 +17,7 @@ import { FiTrendingUp, FiTrendingDown, FiActivity, FiBarChart2, FiClock, FiSetti
 
 // ===== CONSTANTS =====
 const AGENT_ID = '69931edf25f124ed75877489'
-const SCHEDULE_ID = '69931ee6399dfadeac377628'
+const SCHEDULE_ID = '699323b7399dfadeac377672'
 
 // ===== INTERFACES =====
 interface StockAnalysis {

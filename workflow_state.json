@@ -10,13 +10,13 @@
     }
   },
   "schedules": {
-    "daily_stock_analysis": {
-      "schedule_id": "69931ee6399dfadeac377628",
+    "stock_analysis_10min": {
+      "schedule_id": "699323b7399dfadeac377672",
       "agent_id": "69931edf25f124ed75877489",
-      "cron_expression": "0 7 * * *",
+      "cron_expression": "*/10 * * * *",
       "timezone": "America/New_York",
       "is_active": true,
-      "next_run_time": "2026-02-17T07:00:00-05:00",
+      "next_run_time": "2026-02-16T09:10:00-05:00",
       "max_retries": 2,
       "retry_delay": 300
     }
