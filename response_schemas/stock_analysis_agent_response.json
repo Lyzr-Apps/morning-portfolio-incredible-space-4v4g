@@ -1,0 +1,74 @@
+{
+  "agent_name": "Stock Analysis Agent",
+  "agent_id": "69931edf25f124ed75877489",
+  "description": "Fetches real-time stock price movements for configured watchlist stocks, compiles percentage changes, key movers, and trend summaries into a formatted daily report, then sends it via Gmail",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "report_date": "string",
+      "summary": "string",
+      "top_gainer": {
+        "ticker": "string",
+        "change_percent": "string",
+        "price": "string"
+      },
+      "top_loser": {
+        "ticker": "string",
+        "change_percent": "string",
+        "price": "string"
+      },
+      "stock_analyses": [
+        {
+          "ticker": "string",
+          "company_name": "string",
+          "current_price": "string",
+          "change_percent": "string",
+          "change_direction": "string",
+          "open_price": "string",
+          "previous_close": "string",
+          "day_high": "string",
+          "day_low": "string",
+          "volume": "string",
+          "trend_note": "string"
+        }
+      ],
+      "market_context": "string",
+      "email_status": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "report_date": "The date of the analysis report",
+      "summary": "Brief overall portfolio summary with top mover highlights",
+      "top_gainer": {
+        "ticker": "Stock ticker symbol of the top gainer",
+        "change_percent": "Percentage change of the top gainer",
+        "price": "Current price of the top gainer"
+      },
+      "top_loser": {
+        "ticker": "Stock ticker symbol of the top loser",
+        "change_percent": "Percentage change of the top loser",
+        "price": "Current price of the top loser"
+      },
+      "stock_analyses": [
+        {
+          "ticker": "Stock ticker symbol",
+          "company_name": "Full company name",
+          "current_price": "Current stock price",
+          "change_percent": "Percentage change from previous close",
+          "change_direction": "Direction of change: up or down",
+          "open_price": "Opening price for the day",
+          "previous_close": "Previous day closing price",
+          "day_high": "Highest price of the day",
+          "day_low": "Lowest price of the day",
+          "volume": "Trading volume",
+          "trend_note": "Brief trend analysis note for the stock"
+        }
+      ],
+      "market_context": "Brief market context or relevant news affecting the stocks",
+      "email_status": "Whether the email report was sent successfully"
+    }
+  }
+}

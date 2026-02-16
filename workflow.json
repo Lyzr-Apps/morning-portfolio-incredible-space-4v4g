@@ -1,0 +1,64 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Scheduled/Manual Trigger",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "stock_analysis_agent",
+        "type": "Agent",
+        "label": "Stock Analysis Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Email Report Delivered",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "stock_analysis_agent"
+      },
+      {
+        "source": "stock_analysis_agent",
+        "target": "output_node"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "node_id": "stock_analysis_agent",
+      "agent_id": "69931edf25f124ed75877489",
+      "name": "Stock Analysis Agent",
+      "description": "Fetches real-time stock price movements for configured watchlist stocks, compiles percentage changes, key movers, and trend summaries into a formatted daily report, then sends it via Gmail",
+      "provider": "perplexity",
+      "model": "perplexity/sonar-pro",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": ["GMAIL_SEND_EMAIL"],
+      "capabilities": {
+        "image_output": false,
+        "voice": false,
+        "file_output": false,
+        "web_search": true
+      }
+    }
+  ],
+  "schedule": {
+    "schedule_id": "69931ee6399dfadeac377628",
+    "agent_id": "69931edf25f124ed75877489",
+    "cron_expression": "0 7 * * *",
+    "timezone": "America/New_York",
+    "message": "Run the daily stock analysis for the configured watchlist and send the report via email.",
+    "is_active": true,
+    "next_run_time": "2026-02-17T07:00:00-05:00",
+    "max_retries": 2,
+    "retry_delay": 300
+  }
+}
